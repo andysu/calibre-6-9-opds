@@ -6,7 +6,7 @@ class OPDSClientPlugin(InterfaceActionBase):
 
     name = 'OPDS Client'
     description = (
-        'Browse OPDS 1.2 catalogs (including flibusta.site/opds) '
+        'Browse OPDS 1.2 catalogs '
         'and download books directly into your Calibre library.'
     )
     supported_platforms = ['osx', 'windows', 'linux']

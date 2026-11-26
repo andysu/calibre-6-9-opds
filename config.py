@@ -8,11 +8,11 @@ from calibre.utils.config import JSONConfig
 from qt.core import QFormLayout, QLineEdit, QSpinBox, QWidget
 
 prefs = JSONConfig('plugins/opds_client')
-prefs.defaults['catalog_url'] = 'https://flibusta.site/opds'
+prefs.defaults['catalog_url'] = 'https://standardebooks.org/feeds/opds'
 prefs.defaults['saved_catalogs'] = [
     {
-        'name': 'Flibusta',
-        'url': 'https://flibusta.site/opds',
+        'name': 'Standard Ebooks',
+        'url': 'https://standardebooks.org/feeds/opds',
         'status': 'Не перевірено',
     }
 ]
@@ -67,7 +67,7 @@ def get_catalog_entries() -> list[dict[str, str]]:
             }
         )
     if not result:
-        default_url = str(prefs['catalog_url']).strip() or 'https://flibusta.site/opds'
+        default_url = str(prefs['catalog_url']).strip() or 'https://standardebooks.org/feeds/opds'
         result.append(
             {
                 'name': _default_name_for_url(default_url),
@@ -151,7 +151,7 @@ class ConfigWidget(QWidget):
         layout = QFormLayout(self)
 
         self.url_edit = QLineEdit(prefs['catalog_url'], self)
-        self.url_edit.setPlaceholderText('https://flibusta.site/opds')
+        self.url_edit.setPlaceholderText('https://example.org/opds')
         layout.addRow('OPDS Catalog URL:', self.url_edit)
 
         self.formats_edit = QLineEdit(prefs['preferred_formats'], self)

@@ -411,7 +411,7 @@ class OPDSClient:
                 return feed.search_template.replace('{searchTerms}', encoded)
             sep = '&' if '?' in feed.search_template else '?'
             return f'{feed.search_template}{sep}searchTerm={encoded}'
-        # Fallback for Flibusta-style roots
+        # Fallback for standard /opds/search roots
         return urllib.parse.urljoin(feed.feed_url, f'/opds/search?searchTerm={encoded}')
 
     def search(
